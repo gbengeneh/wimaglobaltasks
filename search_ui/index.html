@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow Search UI</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="page">
+    <section class="search-card" aria-labelledby="search-title">
+      <header class="search-header">
+        <p class="eyebrow">TaskFlow API</p>
+        <h1 id="search-title">Live Search</h1>
+        <p class="subtitle">Search tasks and projects in real time with keyboard-first navigation.</p>
+      </header>
+
+      <form id="search-form" class="controls" autocomplete="off" novalidate>
+        <label class="field">
+          <span>Query</span>
+          <input
+            id="query"
+            name="query"
+            type="text"
+            placeholder="Type at least 2 characters"
+            aria-controls="results-list"
+            aria-expanded="true"
+            aria-autocomplete="list"
+          />
+        </label>
+
+        <label class="field">
+          <span>Type</span>
+          <select id="type" name="type">
+            <option value="all">All</option>
+            <option value="tasks">Tasks</option>
+            <option value="projects">Projects</option>
+          </select>
+        </label>
+
+        <label class="field token-field">
+          <span>Bearer Token</span>
+          <input
+            id="token"
+            name="token"
+            type="password"
+            placeholder="Paste Sanctum token"
+          />
+        </label>
+      </form>
+
+      <section class="status-wrap" aria-live="polite" aria-atomic="true">
+        <p id="status" class="status muted">Start typing to search.</p>
+      </section>
+
+      <ul id="results-list" class="results" role="listbox" aria-label="Search results"></ul>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
